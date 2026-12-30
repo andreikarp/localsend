@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FlutterVersion;
 import 'package:localsend_app/config/init.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/strings.g.dart';
@@ -71,7 +72,7 @@ class _HomePageState extends State<HomePage> with Refena {
 
   @override
   Widget build(BuildContext context) {
-    final locale = Translations.of(context).$meta.locale;
+    Translations.of(context); // rebuild on locale change
     final vm = context.watch(homePageControllerProvider);
 
     return DropTarget(
@@ -127,9 +128,14 @@ class _HomePageState extends State<HomePage> with Refena {
                                   style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                                   textAlign: TextAlign.center,
                                 ),
+                                const Text(
+                                  'Built by Andrei Karpenko',
+                                  style: TextStyle(fontSize: 12),
+                                  textAlign: TextAlign.center,
+                                ),
                                 Text(
-                                  locale == AppLocale.ru ? 'Собрано Андреем Карпенко' : 'Built by Andrei Karpenko',
-                                  style: const TextStyle(fontSize: 12),
+                                  'Flutter ${FlutterVersion.version ?? 'unknown'} · Dart ${Platform.version.split(' ').first}',
+                                  style: const TextStyle(fontSize: 10),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 20),
