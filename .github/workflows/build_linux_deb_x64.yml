@@ -87,8 +87,16 @@ jobs:
             exit 1
           fi
 
+      - name: Rename deb file
+        id: rename_deb
+        run: |
+          FULL_VERSION=$(sed -n 's/^version: //p' app/pubspec.yaml)
+          DEB_PATH="app/dist/LocalSend-$FULL_VERSION-andreikar-linux-x86-64.deb"
+          mv "${{ steps.find_deb.outputs.deb_path }}" "$DEB_PATH"
+          echo "deb_path=$DEB_PATH" >> "$GITHUB_OUTPUT"
+
       - name: Upload deb file
         uses: actions/upload-artifact@v6
         with:
           name: deb-x86-64-result
-          path: ${{ steps.find_deb.outputs.deb_path }}
+          path: ${{ steps.rename_deb.outputs.deb_path }}

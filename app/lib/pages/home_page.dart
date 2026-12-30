@@ -71,7 +71,7 @@ class _HomePageState extends State<HomePage> with Refena {
 
   @override
   Widget build(BuildContext context) {
-    Translations.of(context); // rebuild on locale change
+    final locale = Translations.of(context).$meta.locale;
     final vm = context.watch(homePageControllerProvider);
 
     return DropTarget(
@@ -119,15 +119,20 @@ class _HomePageState extends State<HomePage> with Refena {
                       extended: sizingInformation.isDesktop,
                       backgroundColor: Theme.of(context).cardColorWithElevation,
                       leading: sizingInformation.isDesktop
-                          ? const Column(
+                          ? Column(
                               children: [
-                                SizedBox(height: 20),
-                                Text(
+                                const SizedBox(height: 20),
+                                const Text(
                                   'LocalSend',
                                   style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
                                   textAlign: TextAlign.center,
                                 ),
-                                SizedBox(height: 20),
+                                Text(
+                                  locale == AppLocale.ru ? 'Собрано Андреем Карпенко' : 'Built by Andrei Karpenko',
+                                  style: const TextStyle(fontSize: 12),
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 20),
                               ],
                             )
                           : null,
