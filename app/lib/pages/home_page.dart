@@ -16,6 +16,7 @@ import 'package:localsend_app/util/native/cross_file_converters.dart';
 import 'package:localsend_app/widget/responsive_builder.dart';
 import 'package:localsend_app/widget/tv_focus_ring.dart';
 import 'package:localsend_app/widget/tv_side_menu_focus.dart';
+import 'package:localsend_isolates/util/rust_init.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 
 enum HomeTab {
@@ -134,7 +135,7 @@ class _HomePageState extends State<HomePage> with Refena {
                                   textAlign: TextAlign.center,
                                 ),
                                 Text(
-                                  'Flutter ${FlutterVersion.version ?? 'unknown'} · Dart ${Platform.version.split(' ').first}',
+                                  'Rust ${rustCompilerVersion ?? 'unknown'} · Flutter ${FlutterVersion.version ?? 'unknown'} · Dart ${Platform.version.split(' ').first}',
                                   style: const TextStyle(fontSize: 10),
                                   textAlign: TextAlign.center,
                                 ),
